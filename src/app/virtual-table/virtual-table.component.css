@@ -1,0 +1,89 @@
+/* Wrapper that owns horizontal scrolling */
+.table-wrap {
+  position: relative;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Both header and body tables share column sizing */
+.tbl {
+  table-layout: fixed;
+  width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%; /* fill container when narrow */
+}
+
+/* Sticky header row */
+.tbl.header thead tr th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  border: 1px solid #eee;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+/* keep the handle visually pinned while dragging */
+.resize-handle.cdk-drag-dragging {
+  transform: none !important;
+}
+
+/* Body cells */
+.tbl.body .cell {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #f2f2f2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Column widths via CSS vars (default values provided) */
+.col-id {
+  width: var(--col-id-w, 120px);
+  min-width: var(--col-id-w, 120px);
+}
+.col-name {
+  width: var(--col-name-w, 240px);
+  min-width: var(--col-name-w, 240px);
+}
+.col-price {
+  width: var(--col-price-w, 120px);
+  min-width: var(--col-price-w, 120px);
+}
+
+/* Resize handle on right edge of header cells */
+thead th {
+  position: sticky;
+} /* ensure stacking context for the handle */
+.resize-handle {
+  position: absolute;
+  top: 0;
+  right: -4px; /* half the handle width */
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Header wrapper compensates for the vertical scrollbar width of the viewport */
+.header-wrap {
+  padding-right: var(--sbw, 0px);
+}
+
+/* Virtual viewport: vertical scrolling only */
+.viewport {
+  height: 480px;
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+/* Make sure virtual content can be as wide as needed */
+.cdk-virtual-scroll-content-wrapper {
+  width: 100%;
+}

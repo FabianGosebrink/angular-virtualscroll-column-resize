@@ -1,0 +1,61 @@
+<div class="table-wrap" #wrap>
+  <div class="header-wrap">
+    <!-- Header table -->
+    <table class="tbl header">
+      <colgroup>
+        <col class="col-id" />
+        <col class="col-name" />
+        <col class="col-price" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>
+            ID
+            <span class="resize-handle"
+                  cdkDrag
+                  cdkDragLockAxis="x"
+                  (cdkDragStarted)="onDragStart('id')"
+                  (cdkDragMoved)="onDragMoved($event, 'id')"
+                  (cdkDragEnded)="onDragEnd($event, 'id')"></span>
+          </th>
+          <th>
+            Name
+            <span class="resize-handle"
+                  cdkDrag
+                  cdkDragLockAxis="x"
+                  (cdkDragStarted)="onDragStart('name')"
+                  (cdkDragMoved)="onDragMoved($event, 'name')"
+                  (cdkDragEnded)="onDragEnd($event, 'name')"></span>
+          </th>
+          <th>
+            Price
+            <span class="resize-handle"
+                  cdkDrag
+                  cdkDragLockAxis="x"
+                  (cdkDragStarted)="onDragStart('price')"
+                  (cdkDragMoved)="onDragMoved($event, 'price')"
+                  (cdkDragEnded)="onDragEnd($event, 'price')"></span>
+          </th>
+        </tr>
+      </thead>
+    </table>
+  </div>
+
+  <!-- Body with virtual scroll -->
+  <cdk-virtual-scroll-viewport #viewport class="viewport" itemSize="44">
+    <table class="tbl body">
+      <colgroup>
+        <col class="col-id" />
+        <col class="col-name" />
+        <col class="col-price" />
+      </colgroup>
+      <tbody>
+        <tr *cdkVirtualFor="let row of rows; trackBy: trackById">
+          <td class="cell">{{ row.id }}</td>
+          <td class="cell">{{ row.name }}</td>
+          <td class="cell">{{ row.price | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </cdk-virtual-scroll-viewport>
+</div>
